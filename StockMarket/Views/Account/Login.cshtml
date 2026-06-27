@@ -1,0 +1,93 @@
+﻿@model StockMarket.Models.LoginViewModel
+@{
+    ViewBag.Title = "Hyr";
+}
+
+<div class="container" style="max-width:520px; margin-top:60px;">
+    <div class="panel panel-default" style="border-radius:18px; box-shadow:0 12px 30px rgba(0,0,0,0.08);">
+        <div class="panel-body" style="padding:35px;">
+            <h2 style="margin-top:0; font-weight:700;">Hyr në llogari</h2>
+            <p style="color:#666; margin-bottom:25px;">Përdor email-in dhe fjalëkalimin për të hyrë në MarketPulse.</p>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["ErrorMessage"]
+                </div>
+            }
+
+            @using (Html.BeginForm("Login", "Account", FormMethod.Post, new { @class = "form" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.Hidden("returnUrl", ViewBag.ReturnUrl as string)
+
+                <div class="text-danger" style="margin-bottom:15px;">
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group" style="margin-bottom:18px;">
+                    @Html.LabelFor(m => m.Email)
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "Shkruaj email-in" })
+                    @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group" style="margin-bottom:10px;">
+                    @Html.LabelFor(m => m.Password)
+                    @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Shkruaj fjalëkalimin" })
+                    @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                </div>
+
+                <div style="margin-bottom:18px; text-align:right;">
+                    <a href="@Url.Action("ForgotPassword", "Account")">Ke harruar fjalëkalimin?</a>
+                </div>
+
+                <div class="checkbox" style="margin-bottom:20px;">
+                    <label>
+                        @Html.CheckBoxFor(m => m.RememberMe) @Html.DisplayNameFor(m => m.RememberMe)
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" style="height:46px; font-weight:700; border-radius:12px;">
+                    Hyr
+                </button>
+            }
+
+            <div style="margin:22px 0; text-align:center; color:#888;">
+                ose
+            </div>
+
+            @using (Html.BeginForm("ExternalLogin", "Account", new { returnUrl = ViewBag.ReturnUrl }, FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+        <button type="submit" class="google-btn" name="provider" value="Google" title="Vazhdo me Google">
+            <span class="google-btn-icon">
+                <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.73 1.22 9.24 3.6l6.9-6.9C35.94 2.4 30.4 0 24 0 14.62 0 6.51 5.38 2.56 13.22l8.03 6.24C12.5 13.57 17.78 9.5 24 9.5z" />
+                    <path fill="#4285F4" d="M46.5 24.5c0-1.64-.15-3.21-.43-4.72H24v9.02h12.68c-.55 2.96-2.22 5.47-4.73 7.16l7.27 5.64C43.77 37.46 46.5 31.52 46.5 24.5z" />
+                    <path fill="#FBBC05" d="M10.59 28.54A14.5 14.5 0 0 1 9.5 24c0-1.58.38-3.08 1.09-4.54l-8.03-6.24A23.92 23.92 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l8.03-6.24z" />
+                    <path fill="#34A853" d="M24 48c6.48 0 11.92-2.14 15.9-5.82l-7.27-5.64c-2.02 1.36-4.61 2.16-8.63 2.16-6.22 0-11.5-4.07-13.41-9.96l-8.03 6.24C6.51 42.62 14.62 48 24 48z" />
+                </svg>
+            </span>
+            <span class="google-btn-text">Vazhdo me Google</span>
+        </button>
+            }
+
+            <div style="margin-top:20px; text-align:center;">
+                <span>Nuk ke llogari?</span>
+                <a href="@Url.Action("Register", "Account")"> Regjistrohu këtu</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

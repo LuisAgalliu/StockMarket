@@ -1,0 +1,126 @@
+﻿@{
+    ViewBag.Title = "MarketPulse";
+}
+
+@section Styles {
+    <link href="@Url.Content("~/Content/landing-page.css")" rel="stylesheet" />
+}
+
+<div class="landing-page">
+    <div class="container">
+        <section class="hero-section">
+            <div class="hero-wrap">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Analizo tregun e aksioneve me <span>shpejtësi</span> dhe qartësi
+                    </h1>
+
+                    <p class="hero-text">
+                        MarketPulse ju ndihmon të monitoroni kompanitë kryesore, të shihni trendet e tregut
+                        dhe të përdorni Agjentin Nova AI për analiza të menjëhershme.
+                    </p>
+
+                    <div class="hero-cta">
+                        <a href="@Url.Action("Login", "Account")" class="landing-btn landing-btn-primary">Hyr në platformë</a>
+                        <a href="#features" class="landing-btn landing-btn-secondary">Zbulo më shumë</a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="hero-stat-card">
+                            <div class="hero-stat-value">20+</div>
+                            <div class="hero-stat-label">Kompani të njohura</div>
+                        </div>
+                        <div class="hero-stat-card">
+                            <div class="hero-stat-value">AI</div>
+                            <div class="hero-stat-label">Asistent AI</div>
+                        </div>
+                        <div class="hero-stat-card">
+                            <div class="hero-stat-value">Live</div>
+                            <div class="hero-stat-label">Analizë e shpejtë</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-preview">
+                    <div class="preview-card">
+                        <div class="preview-top">
+                            <h3 class="preview-title">Market Overview</h3>
+                            <div class="preview-pill">AI Active</div>
+                        </div>
+
+                        <div class="preview-chart">
+                            <div class="preview-grid"></div>
+                            <div class="preview-line"></div>
+                        </div>
+
+                        <div class="preview-bottom">
+                            <div class="preview-mini">
+                                <div class="preview-mini-label">AAPL</div>
+                                <div class="preview-mini-value">$271</div>
+                            </div>
+                            <div class="preview-mini">
+                                <div class="preview-mini-label">Volume</div>
+                                <div class="preview-mini-value">1.16M</div>
+                            </div>
+                            <div class="preview-mini">
+                                <div class="preview-mini-label">Trend</div>
+                                <div class="preview-mini-value">Bullish</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section" id="features">
+            <div class="section-heading">
+                <h2>Pse të përdorni MarketPulse</h2>
+                <p>
+                    Platforma është ndërtuar për përdorues që duan të shohin shpejt të dhënat e tregut,
+                    të kuptojnë lëvizjet e aksioneve dhe të marrin ndihmë nga një agjent AI në një vend të vetëm.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Analizë vizuale</h3>
+                    <p>
+                        Shikoni grafiqe candlestick, volum, trend dhe lëvizje ditore për kompanitë më të njohura të tregut.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Agjent Nova</h3>
+                    <p>
+                        Përdorni agjentin AI për të marrë përmbledhje të shpejta, interpretime dhe ndihmë kontekstuale.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Përdorim i thjeshtë</h3>
+                    <p>
+                        Zgjidhni kompaninë, shikoni të dhënat dhe merrni përgjigje të menjëhershme pa humbur kohë në navigim kompleks.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="landing-cta-section">
+            <div class="landing-cta-box">
+                <div>
+                    <h3>Hyr në eksperiencën e MarketPulse</h3>
+                    <p>
+                        Eksploroni dashboard-in, analizoni aksionet dhe përdorni AI Agjentin Nova për të marrë përgjigje të shpejta dhe të dobishme.
+                    </p>
+                </div>
+
+                <a href="@Url.Action("Login", "Account")" class="landing-btn landing-btn-primary">Hyr në platformë</a>
+            </div>
+        </section>
+
+        <div class="landing-footer"></div>
+    </div>
+</div>

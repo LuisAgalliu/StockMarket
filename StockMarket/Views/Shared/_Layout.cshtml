@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - MarketPulse</title>
+
+    @Styles.Render("~/Content/css")
+    <link href="~/Content/dashboard.css" rel="stylesheet" />
+    @RenderSection("Styles", required: false)
+    @Scripts.Render("~/bundles/modernizr")
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: #1f2937;
+        }
+
+        .navbar-marketpulse {
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+            width: 100%;
+        }
+
+            .navbar-marketpulse .container {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                min-height: 78px;
+                position: relative;
+            }
+
+        .navbar-brand-custom {
+            color: #ffffff !important;
+            font-weight: 700;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none !important;
+        }
+
+            .navbar-brand-custom:hover,
+            .navbar-brand-custom:focus {
+                color: #ffffff !important;
+                text-decoration: none !important;
+            }
+
+        .marketpulse-logo {
+            width: 34px;
+            height: 34px;
+            display: block;
+        }
+
+        .navbar-right-custom {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .navbar-link-custom {
+            color: #dbeafe !important;
+            text-decoration: none !important;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+            .navbar-link-custom:hover,
+            .navbar-link-custom:focus {
+                color: #ffffff !important;
+                text-decoration: none !important;
+            }
+
+        .navbar-register-btn {
+            background: #2563eb;
+            color: #ffffff !important;
+            text-decoration: none !important;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            display: inline-block;
+            text-align: center;
+        }
+
+            .navbar-register-btn:hover,
+            .navbar-register-btn:focus {
+                background: #1d4ed8;
+                color: #ffffff !important;
+                text-decoration: none !important;
+            }
+
+        .navbar-toggle-custom {
+            display: none;
+            width: 46px;
+            height: 46px;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(255,255,255,0.08);
+            border-radius: 12px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 0;
+        }
+
+            .navbar-toggle-custom span {
+                display: block;
+                width: 20px;
+                height: 2px;
+                background: #ffffff;
+                border-radius: 999px;
+                transition: all 0.25s ease;
+            }
+
+            .navbar-toggle-custom.open span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            .navbar-toggle-custom.open span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .navbar-toggle-custom.open span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+
+        .body-content {
+            margin-top: 30px;
+        }
+
+        footer {
+            color: #6b7280;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+
+        @@media (max-width: 767px) {
+            .navbar-marketpulse .container {
+                min-height: auto;
+                padding-top: 14px;
+                padding-bottom: 14px;
+                display: block;
+            }
+
+            .navbar-mobile-top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+            }
+
+            .navbar-brand-custom {
+                font-size: 22px;
+            }
+
+            .navbar-toggle-custom {
+                display: inline-flex;
+            }
+
+            .navbar-right-custom {
+                display: none;
+                width: 100%;
+                margin-top: 14px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+                padding-top: 10px;
+                border-top: 1px solid rgba(255,255,255,0.12);
+            }
+
+                .navbar-right-custom.open {
+                    display: flex;
+                }
+
+            .navbar-link-custom,
+            .navbar-register-btn {
+                width: 100%;
+                display: block;
+                font-size: 15px;
+            }
+
+            .navbar-register-btn {
+                text-align: center;
+                padding: 12px 16px;
+            }
+
+            .navbar-link-custom {
+                padding: 10px 0;
+                text-align: left;
+            }
+
+            .body-content {
+                margin-top: 18px;
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+
+            footer {
+                margin-top: 22px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-marketpulse">
+        <div class="container">
+            <div class="navbar-mobile-top">
+                @if (Request.IsAuthenticated)
+                {
+                    <a href="@Url.Action("Dashboard", "Home")" class="navbar-brand-custom">
+                        <svg class="marketpulse-logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="mpGradientAuth" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#22c55e" />
+                                    <stop offset="100%" stop-color="#38bdf8" />
+                                </linearGradient>
+                            </defs>
+                            <rect x="6" y="6" width="52" height="52" rx="14" fill="rgba(255,255,255,0.08)" />
+                            <path d="M16 40 L26 30 L34 35 L47 20" fill="none" stroke="url(#mpGradientAuth)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M42 20 H47 V25" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>MarketPulse</span>
+                    </a>
+                }
+                else
+                {
+                    <a href="@Url.Action("Index", "Home")" class="navbar-brand-custom">
+                        <svg class="marketpulse-logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="mpGradientGuest" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#22c55e" />
+                                    <stop offset="100%" stop-color="#38bdf8" />
+                                </linearGradient>
+                            </defs>
+                            <rect x="6" y="6" width="52" height="52" rx="14" fill="rgba(255,255,255,0.08)" />
+                            <path d="M16 40 L26 30 L34 35 L47 20" fill="none" stroke="url(#mpGradientGuest)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M42 20 H47 V25" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>MarketPulse</span>
+                    </a>
+                }
+
+                <button type="button"
+                        class="navbar-toggle-custom"
+                        id="navbarToggle"
+                        aria-label="Hap menunë"
+                        aria-expanded="false"
+                        aria-controls="navbarMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+            <div class="navbar-right-custom" id="navbarMenu">
+                @if (Request.IsAuthenticated)
+                {
+                    <a href="@Url.Action("Dashboard", "Home")" class="navbar-link-custom">Dashboard</a>
+
+                    if (User.IsInRole("Admin"))
+                    {
+                        <a href="@Url.Action("Index", "Admin")" class="navbar-link-custom">Admin Panel</a>
+                    }
+                }
+                else
+                {
+                    <a href="@Url.Action("Login", "Account")" class="navbar-register-btn">Hyr</a>
+                    <a href="@Url.Action("Register", "Account")" class="navbar-register-btn">Regjistrohu</a>
+                }
+            </div>
+        </div>
+    </nav>
+
+    <div class="container body-content">
+        @RenderBody()
+
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year MarketPulse. Të gjitha të drejtat e rezervuara.</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+
+    <script>
+        (function () {
+            var toggle = document.getElementById("navbarToggle");
+            var menu = document.getElementById("navbarMenu");
+
+            if (!toggle || !menu) return;
+
+            toggle.addEventListener("click", function () {
+                var isOpen = menu.classList.toggle("open");
+                toggle.classList.toggle("open", isOpen);
+                toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            });
+
+            window.addEventListener("resize", function () {
+                if (window.innerWidth > 767) {
+                    menu.classList.remove("open");
+                    toggle.classList.remove("open");
+                    toggle.setAttribute("aria-expanded", "false");
+                }
+            });
+        })();
+    </script>
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,238 @@
+﻿/* Set padding to keep content from hitting the edges */
+.body-content {
+    margin-top: 15px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Override the default bootstrap behavior where horizontal description lists 
+   will truncate terms that are too long to fit in the left column 
+*/
+.dl-horizontal dt {
+    white-space: normal;
+}
+
+/* Set width on the form input elements since they're 100% wide by default */
+input,
+select,
+textarea {
+    max-width: 280px;
+}
+
+.ai-chat-toggle {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 64px;
+    height: 64px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0f172a, #2563eb);
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35);
+    z-index: 9999;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .ai-chat-toggle:hover {
+        transform: translateY(-2px) scale(1.04);
+        box-shadow: 0 16px 36px rgba(37, 99, 235, 0.4);
+    }
+
+.ai-chat-panel {
+    position: fixed;
+    bottom: 100px;
+    right: 24px;
+    width: 360px;
+    max-width: calc(100vw - 32px);
+    height: 500px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+    overflow: hidden;
+    display: none;
+    flex-direction: column;
+    z-index: 9998;
+    border: 1px solid #e5e7eb;
+}
+
+    .ai-chat-panel.open {
+        display: flex;
+    }
+
+.ai-chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+    background: linear-gradient(135deg, #0f172a, #1d4ed8);
+    color: #fff;
+}
+
+    .ai-chat-header h4 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .ai-chat-header p {
+        margin: 4px 0 0;
+        font-size: 13px;
+        opacity: 0.9;
+    }
+
+.ai-chat-close {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.ai-chat-body {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ai-message {
+    max-width: 85%;
+    padding: 12px 14px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.ai-message-bot {
+    background: #e2e8f0;
+    color: #0f172a;
+    align-self: flex-start;
+}
+
+.ai-message-user {
+    background: #2563eb;
+    color: #fff;
+    align-self: flex-end;
+}
+
+.ai-chat-quick-actions {
+    display: flex;
+    gap: 8px;
+    padding: 12px 14px;
+    flex-wrap: wrap;
+    border-top: 1px solid #e5e7eb;
+    background: #fff;
+}
+
+.ai-quick-btn {
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #1e3a8a;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .ai-quick-btn:hover {
+        background: #eff6ff;
+        border-color: #93c5fd;
+    }
+
+.ai-chat-input-wrap {
+    display: flex;
+    gap: 10px;
+    padding: 14px;
+    border-top: 1px solid #e5e7eb;
+    background: #fff;
+}
+
+.ai-chat-input {
+    flex: 1;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+    outline: none;
+}
+
+    .ai-chat-input:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+.ai-chat-send {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 16px;
+    background: #2563eb;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .ai-chat-send:hover {
+        background: #1d4ed8;
+    }
+
+@media (max-width: 768px) {
+    .ai-chat-panel {
+        right: 12px;
+        left: 12px;
+        bottom: 88px;
+        width: auto;
+        height: 70vh;
+    }
+
+    .ai-chat-toggle {
+        right: 16px;
+        bottom: 16px;
+        width: 58px;
+        height: 58px;
+    }
+
+    .google-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 12px 18px;
+        background: #fff;
+        color: #1f1f1f;
+        border: 1px solid #dadce0;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1;
+        cursor: pointer;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+        transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+    }
+
+        .google-btn:hover {
+            background: #f8f9fa;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        }
+
+        .google-btn:active {
+            transform: translateY(1px);
+        }
+
+    .google-btn-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .google-btn-text {
+        white-space: nowrap;
+    }
+}

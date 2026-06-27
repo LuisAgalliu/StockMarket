@@ -1,0 +1,1053 @@
+﻿@{
+    ViewBag.Title = "Paneli i Aksioneve";
+}
+
+<div class="dashboard-page">
+    <div class="dashboard-hero">
+        <div>
+            <h1>Paneli i Tregut të Aksioneve</h1>
+            <p>Zgjidh një nga 20 kompanitë më të njohura dhe analizo lëvizjen e çmimeve.</p>
+        </div>
+
+        @if (Request.IsAuthenticated)
+        {
+            <div class="dashboard-user-box">
+                <span class="dashboard-user-name">Përshëndetje, @User.Identity.Name</span>
+
+                <form action="@Url.Action("LogOff", "Account")" method="post" style="margin:0;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="dashboard-logout-btn">
+                        Dil
+                    </button>
+                </form>
+            </div>
+        }
+    </div>
+
+    <div class="dashboard-panel">
+        <div class="company-action-row">
+            <div class="company-select-wrap">
+                <label for="companySelect" class="dashboard-label">Kompania</label>
+                <select id="companySelect" class="form-control dashboard-select">
+                    <option value="AAPL" selected>Apple (AAPL)</option>
+                    <option value="MSFT">Microsoft (MSFT)</option>
+                    <option value="NVDA">Nvidia (NVDA)</option>
+                    <option value="GOOGL">Alphabet / Google (GOOGL)</option>
+                    <option value="AMZN">Amazon (AMZN)</option>
+                    <option value="META">Meta (META)</option>
+                    <option value="TSLA">Tesla (TSLA)</option>
+                    <option value="AVGO">Broadcom (AVGO)</option>
+                    <option value="JPM">JPMorgan Chase (JPM)</option>
+                    <option value="WMT">Walmart (WMT)</option>
+                    <option value="V">Visa (V)</option>
+                    <option value="MA">Mastercard (MA)</option>
+                    <option value="ORCL">Oracle (ORCL)</option>
+                    <option value="XOM">Exxon Mobil (XOM)</option>
+                    <option value="JNJ">Johnson & Johnson (JNJ)</option>
+                    <option value="COST">Costco (COST)</option>
+                    <option value="NFLX">Netflix (NFLX)</option>
+                    <option value="BAC">Bank of America (BAC)</option>
+                    <option value="AMD">AMD (AMD)</option>
+                    <option value="KO">Coca-Cola (KO)</option>
+                </select>
+            </div>
+
+            <div class="company-button-wrap">
+                <label class="dashboard-label desktop-hidden-label"></label>
+                <button id="loadBtn" class="btn dashboard-button">Shfaq të dhënat</button>
+            </div>
+        </div>
+
+        <div class="quick-picks">
+            <div class="quick-picks-title">Zgjedhje të shpejta</div>
+            <span class="quick-pick-btn" data-symbol="AAPL">Apple</span>
+            <span class="quick-pick-btn" data-symbol="MSFT">Microsoft</span>
+            <span class="quick-pick-btn" data-symbol="NVDA">Nvidia</span>
+            <span class="quick-pick-btn" data-symbol="AMZN">Amazon</span>
+            <span class="quick-pick-btn" data-symbol="META">Meta</span>
+            <span class="quick-pick-btn" data-symbol="TSLA">Tesla</span>
+            <span class="quick-pick-btn" data-symbol="GOOGL">Google</span>
+            <span class="quick-pick-btn" data-symbol="NFLX">Netflix</span>
+        </div>
+    </div>
+
+    <div class="chart-panel chart-panel-main">
+        <div class="chart-header">
+            <div>
+                <h2 id="companyTitle" class="company-title">Apple (AAPL)</h2>
+                <p class="chart-subtitle">Trading chart me candlestick dhe volum.</p>
+            </div>
+
+            <div class="range-buttons">
+                <button class="range-btn" data-range="1D">1D</button>
+                <button class="range-btn" data-range="1W">1W</button>
+                <button class="range-btn active-range" data-range="1M">1M</button>
+                <button class="range-btn" data-range="1Y">1Y</button>
+            </div>
+        </div>
+
+        <div class="row metrics-row">
+            <div class="col-md-3 col-sm-6">
+                <div class="stock-card open">
+                    <div class="stock-card-label">Hapja</div>
+                    <div id="openValue" class="stock-card-value">$0.00</div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="stock-card high">
+                    <div class="stock-card-label">Maksimumi</div>
+                    <div id="highValue" class="stock-card-value">$0.00</div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="stock-card low">
+                    <div class="stock-card-label">Minimumi</div>
+                    <div id="lowValue" class="stock-card-value">$0.00</div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="stock-card close">
+                    <div class="stock-card-label">Mbyllja</div>
+                    <div id="closeValue" class="stock-card-value">$0.00</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="stockChart" class="chart-wrapper"></div>
+    </div>
+
+    <div class="row mini-row">
+        <div class="col-md-4">
+            <div class="chart-panel mini-chart-card">
+                <div class="mini-chart-top">
+                    <div>
+                        <h4 class="chart-title mini-title">Mbyllja</h4>
+                        <p class="chart-subtitle">Trendi i çmimit të mbylljes</p>
+                    </div>
+                    <div class="mini-chart-stats">
+                        <div id="miniCloseValue" class="mini-chart-value">$0.00</div>
+                        <div id="miniCloseChange" class="mini-chart-change mini-neutral">0.00%</div>
+                    </div>
+                </div>
+                <canvas id="miniCloseChart" width="360" height="120"></canvas>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="chart-panel mini-chart-card">
+                <div class="mini-chart-top">
+                    <div>
+                        <h4 class="chart-title mini-title">Volumi</h4>
+                        <p class="chart-subtitle">Lëvizja e volumit të tregtimit</p>
+                    </div>
+                    <div class="mini-chart-stats">
+                        <div id="miniVolumeValue" class="mini-chart-value">0</div>
+                        <div id="miniVolumeChange" class="mini-chart-change mini-neutral">0.00%</div>
+                    </div>
+                </div>
+                <canvas id="miniVolumeChart" width="360" height="120"></canvas>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="chart-panel mini-chart-card">
+                <div class="mini-chart-top">
+                    <div>
+                        <h4 class="chart-title mini-title">High - Low</h4>
+                        <p class="chart-subtitle">Range ditor i çmimit</p>
+                    </div>
+                    <div class="mini-chart-stats">
+                        <div id="miniRangeValue" class="mini-chart-value">$0.00</div>
+                        <div id="miniRangeChange" class="mini-chart-change mini-neutral">0.00%</div>
+                    </div>
+                </div>
+                <canvas id="miniRangeChart" width="360" height="120"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<button id="aiChatToggle"
+        class="ai-chat-toggle"
+        type="button"
+        aria-label="Hap AI Këshillues"
+        aria-haspopup="dialog"
+        aria-expanded="false">
+    <span>💬</span>
+</button>
+
+<div id="aiChatPanel" class="ai-chat-panel" role="dialog" aria-labelledby="aiChatTitle" aria-hidden="true">
+    <div class="ai-chat-header">
+        <div>
+            <h4 id="aiChatTitle">Nova AI</h4>
+        </div>
+        <button id="aiChatClose" type="button" class="ai-chat-close" aria-label="Mbyll panelin">×</button>
+    </div>
+
+    <div class="ai-chat-body" id="aiChatMessages">
+        <div class="ai-message ai-message-bot">
+            Përshëndetje! Unë jam AI juaj Nova. Më pyet për kompaninë që keni zgjedhur dhe do t’ju ofroj një këshillë të shpejtë dhe profesionale.
+        </div>
+    </div>
+
+    <div class="ai-chat-quick-actions">
+        <button type="button" class="ai-quick-btn" onclick="sendQuickPrompt('Më jep një përmbledhje për aksionin aktual')">
+            Përmbledhje
+        </button>
+        <button type="button" class="ai-quick-btn" onclick="sendQuickPrompt('A është në trend rritës apo zbritës?')">
+            Trend
+        </button>
+        <button type="button" class="ai-quick-btn" onclick="sendQuickPrompt('Cilat janë rreziqet kryesore?')">
+            Rreziqe
+        </button>
+    </div>
+
+    <div class="ai-chat-input-wrap">
+        <input type="text" id="aiChatInput" class="ai-chat-input" placeholder="Shkruaj një pyetje..." />
+        <button type="button" id="aiChatSend" class="ai-chat-send">Dërgo</button>
+    </div>
+</div>
+
+<style>
+    .dashboard-page {
+        padding-bottom: 100px;
+    }
+
+    .dashboard-hero {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+    }
+
+        .dashboard-hero h1 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 56px;
+            line-height: 1.05;
+            color: #0f172a;
+            font-weight: 800;
+        }
+
+        .dashboard-hero p {
+            font-size: 18px;
+            color: #64748b;
+            margin-bottom: 0;
+            max-width: 820px;
+        }
+
+    .dashboard-user-box {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 8px;
+    }
+
+    .dashboard-user-name {
+        font-weight: 600;
+        color: #334155;
+    }
+
+    .dashboard-logout-btn {
+        background: linear-gradient(135deg, #0f172a, #2563eb);
+        color: #fff;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 12px;
+        font-weight: 700;
+        box-shadow: 0 8px 20px rgba(37,99,235,0.25);
+    }
+
+    .chart-panel-main {
+        margin-bottom: 24px;
+    }
+
+    .dashboard-panel,
+    .chart-panel,
+    .mini-chart-card {
+        overflow: hidden;
+    }
+
+    .company-action-row {
+        display: flex;
+        gap: 16px;
+        align-items: end;
+        flex-wrap: wrap;
+    }
+
+    .company-select-wrap {
+        flex: 1 1 320px;
+    }
+
+    .company-button-wrap {
+        flex: 0 0 auto;
+    }
+
+    .quick-picks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+    }
+
+    .quick-picks-title {
+        width: 100%;
+        font-weight: 700;
+        color: #334155;
+        margin-bottom: 4px;
+    }
+
+    .quick-pick-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: #eff6ff;
+        color: #1d4ed8;
+        border: 1px solid #bfdbfe;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .chart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .company-title {
+        margin-bottom: 4px;
+    }
+
+    .range-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .chart-wrapper {
+        width: 100%;
+        min-height: 430px;
+    }
+
+    .range-btn {
+        border: 1px solid #cbd5e1;
+        background: #fff;
+        color: #0f172a;
+        padding: 8px 12px;
+        border-radius: 10px;
+        font-weight: 600;
+        margin-left: 0;
+    }
+
+    .active-range {
+        background: #2563eb;
+        color: #fff;
+        border-color: #2563eb;
+    }
+
+    .metrics-row {
+        margin-bottom: 18px;
+    }
+
+    .stock-card {
+        background: #fff;
+        border-radius: 18px;
+        padding: 24px 20px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+        margin-bottom: 18px;
+    }
+
+    .stock-card-value {
+        font-size: 24px;
+        font-weight: 800;
+        color: #0f172a;
+        margin-top: 8px;
+    }
+
+    .mini-title {
+        font-size: 18px;
+    }
+
+    .mini-chart-card canvas {
+        width: 100% !important;
+        height: 140px !important;
+        display: block;
+    }
+
+    .ai-chat-toggle {
+        position: fixed !important;
+        bottom: 24px !important;
+        right: 24px !important;
+        width: 64px !important;
+        height: 64px !important;
+        border: none !important;
+        border-radius: 50% !important;
+        background: linear-gradient(135deg, #0f172a, #2563eb) !important;
+        color: #fff !important;
+        font-size: 28px !important;
+        cursor: pointer !important;
+        box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35) !important;
+        z-index: 9999 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .ai-chat-panel {
+        position: fixed !important;
+        bottom: 100px !important;
+        right: 24px !important;
+        width: 360px !important;
+        max-width: calc(100vw - 32px) !important;
+        height: 500px !important;
+        background: #ffffff !important;
+        border-radius: 20px !important;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18) !important;
+        overflow: hidden !important;
+        display: none !important;
+        flex-direction: column !important;
+        z-index: 9998 !important;
+        border: 1px solid #e5e7eb !important;
+    }
+
+        .ai-chat-panel.open {
+            display: flex !important;
+        }
+
+    .ai-chat-header {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 16px 18px !important;
+        background: linear-gradient(135deg, #0f172a, #1d4ed8) !important;
+        color: #fff !important;
+    }
+
+        .ai-chat-header h4 {
+            margin: 0 !important;
+            font-size: 18px !important;
+            font-weight: 700 !important;
+        }
+
+    .ai-chat-close {
+        background: transparent !important;
+        border: none !important;
+        color: #fff !important;
+        font-size: 28px !important;
+        cursor: pointer !important;
+        line-height: 1 !important;
+    }
+
+    .ai-chat-body {
+        flex: 1 !important;
+        padding: 16px !important;
+        overflow-y: auto !important;
+        background: #f8fafc !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+
+    .ai-message {
+        max-width: 85% !important;
+        padding: 12px 14px !important;
+        border-radius: 16px !important;
+        font-size: 14px !important;
+        line-height: 1.5 !important;
+    }
+
+    .ai-message-bot {
+        background: #e2e8f0 !important;
+        color: #0f172a !important;
+        align-self: flex-start !important;
+    }
+
+    .ai-message-user {
+        background: #2563eb !important;
+        color: #fff !important;
+        align-self: flex-end !important;
+    }
+
+    .ai-chat-quick-actions {
+        display: flex !important;
+        gap: 8px !important;
+        padding: 12px 14px !important;
+        flex-wrap: wrap !important;
+        border-top: 1px solid #e5e7eb !important;
+        background: #fff !important;
+    }
+
+    .ai-quick-btn {
+        padding: 8px 12px !important;
+        border-radius: 999px !important;
+        border: 1px solid #cbd5e1 !important;
+        background: #f8fafc !important;
+        color: #1e3a8a !important;
+        font-size: 13px !important;
+        cursor: pointer !important;
+    }
+
+    .ai-chat-input-wrap {
+        display: flex !important;
+        gap: 10px !important;
+        padding: 14px !important;
+        border-top: 1px solid #e5e7eb !important;
+        background: #fff !important;
+    }
+
+    .ai-chat-input {
+        flex: 1 !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 12px !important;
+        padding: 12px 14px !important;
+        font-size: 14px !important;
+        outline: none !important;
+    }
+
+    .ai-chat-send {
+        border: none !important;
+        border-radius: 12px !important;
+        padding: 12px 16px !important;
+        background: #2563eb !important;
+        color: #fff !important;
+        font-weight: 600 !important;
+        cursor: pointer !important;
+    }
+
+    @@media (max-width: 991px) {
+        .dashboard-hero h1 {
+            font-size: 42px;
+        }
+
+        .chart-wrapper {
+            min-height: 360px;
+        }
+    }
+
+    @@media (max-width: 767px) {
+        .dashboard-page {
+            padding-bottom: 110px;
+        }
+
+        .dashboard-hero {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+            .dashboard-hero h1 {
+                font-size: 32px;
+                line-height: 1.1;
+            }
+
+            .dashboard-hero p {
+                font-size: 16px;
+                line-height: 1.7;
+            }
+
+        .dashboard-user-box {
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .dashboard-panel,
+        .chart-panel {
+            padding: 16px;
+            border-radius: 18px;
+        }
+
+        .company-action-row {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+        }
+
+        .company-select-wrap,
+        .company-button-wrap {
+            width: 100%;
+        }
+
+        .dashboard-select,
+        .dashboard-button,
+        #loadBtn {
+            width: 100%;
+        }
+
+        .chart-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .range-buttons {
+            width: 100%;
+        }
+
+        .range-btn {
+            min-width: 54px;
+        }
+
+        .chart-wrapper {
+            min-height: 300px;
+            overflow: hidden;
+        }
+
+        #stockChart {
+            width: 100% !important;
+        }
+
+        .stock-card {
+            padding: 18px 16px;
+            margin-bottom: 14px;
+        }
+
+        .stock-card-value {
+            font-size: 20px;
+        }
+
+        .mini-chart-card {
+            margin-bottom: 16px;
+        }
+
+        .mini-chart-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .mini-chart-value {
+            font-size: 18px;
+        }
+
+        .quick-pick-btn {
+            padding: 9px 14px;
+            font-size: 14px;
+        }
+
+        .ai-chat-panel {
+            right: 12px !important;
+            left: 12px !important;
+            bottom: 88px !important;
+            width: auto !important;
+            height: 70vh !important;
+            max-width: none !important;
+        }
+
+        .ai-chat-toggle {
+            right: 16px !important;
+            bottom: 16px !important;
+            width: 58px !important;
+            height: 58px !important;
+            font-size: 24px !important;
+        }
+    }
+</style>
+
+@section scripts{
+    <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+    <script>
+        let chart = null;
+        let candleSeries = null;
+        let volumeSeries = null;
+        let currentRange = "1M";
+
+        const companies = {
+            "AAPL": "Apple",
+            "MSFT": "Microsoft",
+            "NVDA": "Nvidia",
+            "GOOGL": "Alphabet / Google",
+            "AMZN": "Amazon",
+            "META": "Meta",
+            "TSLA": "Tesla",
+            "AVGO": "Broadcom",
+            "JPM": "JPMorgan Chase",
+            "WMT": "Walmart",
+            "V": "Visa",
+            "MA": "Mastercard",
+            "ORCL": "Oracle",
+            "XOM": "Exxon Mobil",
+            "JNJ": "Johnson & Johnson",
+            "COST": "Costco",
+            "NFLX": "Netflix",
+            "BAC": "Bank of America",
+            "AMD": "AMD",
+            "KO": "Coca-Cola"
+        };
+
+        function formatUsd(value) {
+            const number = Number(value || 0);
+            return "$" + number.toFixed(2);
+        }
+
+        function formatMillions(value) {
+            const number = Number(value || 0);
+            if (number >= 1000000000) return (number / 1000000000).toFixed(2) + "B";
+            if (number >= 1000000) return (number / 1000000).toFixed(2) + "M";
+            if (number >= 1000) return (number / 1000).toFixed(2) + "K";
+            return number.toFixed(0);
+        }
+
+        function setChangeStyle(element, value) {
+            element.classList.remove("mini-positive", "mini-negative", "mini-neutral");
+
+            if (value > 0) {
+                element.classList.add("mini-positive");
+            } else if (value < 0) {
+                element.classList.add("mini-negative");
+            } else {
+                element.classList.add("mini-neutral");
+            }
+        }
+
+        function toUnixTime(dateValue) {
+            const d = new Date(dateValue);
+            return Math.floor(d.getTime() / 1000);
+        }
+
+        function createTradingChart() {
+            const container = document.getElementById("stockChart");
+            container.innerHTML = "";
+
+            chart = LightweightCharts.createChart(container, {
+                width: container.clientWidth,
+                height: window.innerWidth <= 767 ? 300 : 430,
+                layout: {
+                    background: {
+                        type: 'solid',
+                        color: '#ffffff'
+                    },
+                    textColor: '#475569'
+                },
+                grid: {
+                    vertLines: {
+                        color: 'rgba(148,163,184,0.12)'
+                    },
+                    horzLines: {
+                        color: 'rgba(148,163,184,0.12)'
+                    }
+                },
+                rightPriceScale: {
+                    borderColor: 'rgba(148,163,184,0.2)'
+                },
+                timeScale: {
+                    borderColor: 'rgba(148,163,184,0.2)',
+                    timeVisible: true,
+                    secondsVisible: false
+                }
+            });
+
+            candleSeries = chart.addSeries(LightweightCharts.CandlestickSeries, {
+                upColor: '#16a34a',
+                downColor: '#ef4444',
+                borderUpColor: '#16a34a',
+                borderDownColor: '#ef4444',
+                wickUpColor: '#16a34a',
+                wickDownColor: '#ef4444'
+            });
+
+            volumeSeries = chart.addSeries(LightweightCharts.HistogramSeries, {
+                priceFormat: {
+                    type: 'volume'
+                },
+                priceScaleId: 'volume'
+            });
+
+            chart.priceScale('volume').applyOptions({
+                scaleMargins: {
+                    top: 0.75,
+                    bottom: 0
+                }
+            });
+        }
+
+        function drawMiniLineChart(canvasId, values, color, fillColor) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+
+            const ctx = canvas.getContext("2d");
+            const width = canvas.width;
+            const height = canvas.height;
+
+            ctx.clearRect(0, 0, width, height);
+
+            if (!values || values.length === 0) return;
+
+            const min = Math.min.apply(null, values);
+            const max = Math.max.apply(null, values);
+            const range = (max - min) || 1;
+            const stepX = width / Math.max(values.length - 1, 1);
+
+            ctx.beginPath();
+            values.forEach(function (value, index) {
+                const x = index * stepX;
+                const y = height - ((value - min) / range) * (height - 20) - 10;
+                if (index === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            ctx.lineTo(width, height);
+            ctx.lineTo(0, height);
+            ctx.closePath();
+            ctx.fillStyle = fillColor;
+            ctx.fill();
+        }
+
+        function drawMiniBarChart(canvasId, values, color) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+
+            const ctx = canvas.getContext("2d");
+            const width = canvas.width;
+            const height = canvas.height;
+
+            ctx.clearRect(0, 0, width, height);
+
+            if (!values || values.length === 0) return;
+
+            const max = Math.max.apply(null, values) || 1;
+            const barWidth = width / values.length;
+
+            values.forEach(function (value, index) {
+                const barHeight = (value / max) * (height - 10);
+                const x = index * barWidth;
+                const y = height - barHeight;
+                ctx.fillStyle = color;
+                ctx.fillRect(x, y, Math.max(barWidth - 2, 1), barHeight);
+            });
+        }
+
+        function renderMiniCharts(points) {
+            const closeValues = points.map(function (x) { return Number(x.Close || x.close || 0); });
+            const volumeValues = points.map(function (x) { return Number(x.Volume || x.volume || 0); });
+            const rangeValues = points.map(function (x) { return Number((x.High || x.high || 0) - (x.Low || x.low || 0)); });
+
+            drawMiniLineChart("miniCloseChart", closeValues, "#2563eb", "rgba(37, 99, 235, 0.12)");
+            drawMiniBarChart("miniVolumeChart", volumeValues, "rgba(14, 165, 233, 0.55)");
+            drawMiniLineChart("miniRangeChart", rangeValues, "#f59e0b", "rgba(245, 158, 11, 0.14)");
+
+            const lastClose = closeValues[closeValues.length - 1] || 0;
+            const prevClose = closeValues.length > 1 ? closeValues[closeValues.length - 2] : lastClose;
+            const closePct = prevClose !== 0 ? ((lastClose - prevClose) / prevClose) * 100 : 0;
+
+            const lastVolume = volumeValues[volumeValues.length - 1] || 0;
+            const prevVolume = volumeValues.length > 1 ? volumeValues[volumeValues.length - 2] : lastVolume;
+            const volumePct = prevVolume !== 0 ? ((lastVolume - prevVolume) / prevVolume) * 100 : 0;
+
+            const lastRange = rangeValues[rangeValues.length - 1] || 0;
+            const prevRange = rangeValues.length > 1 ? rangeValues[rangeValues.length - 2] : lastRange;
+            const rangePct = prevRange !== 0 ? ((lastRange - prevRange) / prevRange) * 100 : 0;
+
+            document.getElementById("miniCloseValue").innerText = formatUsd(lastClose);
+            document.getElementById("miniCloseChange").innerText = (closePct >= 0 ? "+" : "") + closePct.toFixed(2) + "%";
+            setChangeStyle(document.getElementById("miniCloseChange"), closePct);
+
+            document.getElementById("miniVolumeValue").innerText = formatMillions(lastVolume);
+            document.getElementById("miniVolumeChange").innerText = (volumePct >= 0 ? "+" : "") + volumePct.toFixed(2) + "%";
+            setChangeStyle(document.getElementById("miniVolumeChange"), volumePct);
+
+            document.getElementById("miniRangeValue").innerText = formatUsd(lastRange);
+            document.getElementById("miniRangeChange").innerText = (rangePct >= 0 ? "+" : "") + rangePct.toFixed(2) + "%";
+            setChangeStyle(document.getElementById("miniRangeChange"), rangePct);
+        }
+
+        async function loadStockData(symbolFromClick) {
+            const select = document.getElementById("companySelect");
+            const symbol = symbolFromClick || select.value;
+
+            if (symbolFromClick) {
+                select.value = symbolFromClick;
+            }
+
+            const response = await fetch("/api/stocks/daily/" + symbol + "?range=" + currentRange);
+            const data = await response.json();
+            const points = data.Points || data.points;
+
+            if (!points || points.length === 0) {
+                alert("Nuk u gjetën të dhëna për këtë kompani.");
+                return;
+            }
+
+            const latest = points[points.length - 1];
+
+            document.getElementById("companyTitle").innerText = companies[symbol] + " (" + symbol + ")";
+            document.getElementById("openValue").innerText = formatUsd(latest.Open || latest.open);
+            document.getElementById("highValue").innerText = formatUsd(latest.High || latest.high);
+            document.getElementById("lowValue").innerText = formatUsd(latest.Low || latest.low);
+            document.getElementById("closeValue").innerText = formatUsd(latest.Close || latest.close);
+
+            if (!chart) {
+                createTradingChart();
+            }
+
+            const candleData = points.map(function (p) {
+                return {
+                    time: toUnixTime(p.Date || p.date),
+                    open: Number(p.Open || p.open || 0),
+                    high: Number(p.High || p.high || 0),
+                    low: Number(p.Low || p.low || 0),
+                    close: Number(p.Close || p.close || 0)
+                };
+            });
+
+            const volumeData = points.map(function (p) {
+                const open = Number(p.Open || p.open || 0);
+                const close = Number(p.Close || p.close || 0);
+
+                return {
+                    time: toUnixTime(p.Date || p.date),
+                    value: Number(p.Volume || p.volume || 0),
+                    color: close >= open
+                        ? 'rgba(22, 163, 74, 0.45)'
+                        : 'rgba(239, 68, 68, 0.45)'
+                };
+            });
+
+            candleSeries.setData(candleData);
+            volumeSeries.setData(volumeData);
+            chart.timeScale().fitContent();
+
+            renderMiniCharts(points);
+        }
+
+        document.getElementById("loadBtn").addEventListener("click", function () {
+            loadStockData();
+        });
+
+        document.querySelectorAll(".quick-pick-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                const symbol = this.getAttribute("data-symbol");
+                loadStockData(symbol);
+            });
+        });
+
+        document.querySelectorAll(".range-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                currentRange = this.getAttribute("data-range");
+
+                document.querySelectorAll(".range-btn").forEach(function (b) {
+                    b.classList.remove("active-range");
+                });
+
+                this.classList.add("active-range");
+                loadStockData();
+            });
+        });
+
+        document.getElementById("companySelect").addEventListener("change", function () {
+            loadStockData(this.value);
+        });
+
+        const aiChatToggle = document.getElementById("aiChatToggle");
+        const aiChatPanel = document.getElementById("aiChatPanel");
+        const aiChatClose = document.getElementById("aiChatClose");
+        const aiChatSend = document.getElementById("aiChatSend");
+        const aiChatInput = document.getElementById("aiChatInput");
+        const aiChatMessages = document.getElementById("aiChatMessages");
+
+        if (aiChatToggle) {
+            aiChatToggle.addEventListener("click", function () {
+                const isOpen = aiChatPanel.classList.toggle("open");
+                aiChatToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+                aiChatPanel.setAttribute("aria-hidden", isOpen ? "false" : "true");
+            });
+        }
+
+        if (aiChatClose) {
+            aiChatClose.addEventListener("click", function () {
+                aiChatPanel.classList.remove("open");
+                aiChatToggle.setAttribute("aria-expanded", "false");
+                aiChatPanel.setAttribute("aria-hidden", "true");
+            });
+        }
+
+        if (aiChatSend) {
+            aiChatSend.addEventListener("click", function () {
+                sendChatMessage();
+            });
+        }
+
+        if (aiChatInput) {
+            aiChatInput.addEventListener("keypress", function (e) {
+                if (e.key === "Enter") {
+                    sendChatMessage();
+                }
+            });
+        }
+
+        function sendQuickPrompt(text) {
+            aiChatInput.value = text;
+            sendChatMessage();
+        }
+
+        function sendChatMessage() {
+            const message = aiChatInput.value.trim();
+            if (!message) return;
+
+            appendMessage(message, "user");
+            aiChatInput.value = "";
+
+            const selectedCompany = document.getElementById("companySelect");
+            const symbol = selectedCompany ? selectedCompany.value : "AAPL";
+
+            fetch('@Url.Action("AskAiAdvisor", "Home")', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+                },
+                body: 'symbol=' + encodeURIComponent(symbol) + '&prompt=' + encodeURIComponent(message)
+            })
+            .then(function (response) { return response.json(); })
+            .then(function (result) {
+                if (result.success) {
+                    appendMessage(result.message, "bot");
+                } else {
+                    appendMessage("Gabim: " + result.message, "bot");
+                }
+            })
+            .catch(function () {
+                appendMessage("Ndodhi një gabim gjatë komunikimit me AI Këshilluesin.", "bot");
+            });
+        }
+
+        function appendMessage(text, type) {
+            const msg = document.createElement("div");
+            msg.className = type === "user"
+                ? "ai-message ai-message-user"
+                : "ai-message ai-message-bot";
+
+            msg.textContent = text;
+            aiChatMessages.appendChild(msg);
+            aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+        }
+
+        window.addEventListener("resize", function () {
+            if (chart) {
+                const container = document.getElementById("stockChart");
+                chart.applyOptions({
+                    width: container.clientWidth,
+                    height: window.innerWidth <= 767 ? 300 : 430
+                });
+            }
+        });
+
+        window.addEventListener("load", function () {
+            createTradingChart();
+            loadStockData("AAPL");
+        });
+    </script>
+}
+

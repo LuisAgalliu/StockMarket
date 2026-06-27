@@ -1,0 +1,35 @@
+﻿@{
+    ViewBag.Title = "Regjistrimi u krye";
+}
+
+<div class="container" style="max-width:700px; margin-top:60px;">
+    <div class="panel panel-default" style="border-radius:18px; box-shadow:0 12px 30px rgba(0,0,0,0.08);">
+        <div class="panel-body" style="padding:35px;">
+            <h2 style="margin-top:0; font-weight:700;">Regjistrimi u krye me sukses</h2>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+        <p style="font-size:16px; color:#555;">
+            Kontrolloni email-in tuaj për të verifikuar llogarinë.
+        </p>
+
+            @if (TempData["ConfirmLink"] != null)
+            {
+                <div class="alert alert-info" style="word-break:break-all;">
+                    <strong>Linku i verifikimit:</strong><br />
+                    <a href="@TempData["ConfirmLink"]">@TempData["ConfirmLink"]</a>
+                </div>
+            }
+
+            <a href="@Url.Action("Login", "Account")" class="btn btn-primary" style="border-radius:12px; font-weight:700;">
+                Shko te Login
+            </a>
+        </div>
+    </div>
+</div>
+

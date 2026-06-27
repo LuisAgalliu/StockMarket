@@ -1,0 +1,27 @@
+﻿# Visual Studio
+.vs/
+*.user
+*.suo
+*.rsuser
+
+# Build results
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# NuGet packages
+packages/
+
+# Logs
+*.log
+
+# Sensitive config files - do not upload API keys
+Web.config
+StockMarket/Web.config
+
+# Database files
+*.mdf
+*.ldf

@@ -1,0 +1,27 @@
+﻿
+@{
+    ViewBag.Title = "Admin Panel";
+}
+
+<div class="container" style="max-width:900px; margin-top:60px;">
+    <div class="panel panel-default" style="border-radius:18px; box-shadow:0 12px 30px rgba(0,0,0,0.08);">
+        <div class="panel-body" style="padding:35px;">
+            <h2 style="margin-top:0; font-weight:700;">Admin Panel</h2>
+            <p style="font-size:16px; color:#555;">
+                Mirë se erdhe në panelin e administratorit. Kjo faqe hapet vetëm nga përdoruesit me rolin Admin.
+            </p>
+
+            <hr />
+
+            <ul style="font-size:16px; line-height:1.9;">
+                <li>Shiko vetëm aksesin për administratorë.</li>
+                <li>Testo role-based authorization.</li>
+                <li>Më vonë këtu mund të shtosh menaxhim përdoruesish, role, ose statistika.</li>
+            </ul>
+
+            <div style="margin-top:25px;">
+                <a href="@Url.Action("Users", "Admin")" class="btn btn-primary">Shiko përdoruesit</a>
+            </div>
+        </div>
+    </div>
+</div>
